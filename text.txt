@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Safe Digital Futures SL</title>
+    <style>
+        :root { --p: #003366; --d: #d32f2f; --g: #f4f7f6; }
+        body { font-family: sans-serif; margin: 0; background: var(--g); padding-bottom: 70px; }
+        .safety { background: #000; color: #fff; padding: 10px; text-align: center; position: sticky; top: 0; z-index: 2000; }
+        .ex { background: var(--d); border: none; color: #fff; padding: 5px 10px; border-radius: 4px; font-weight: bold; cursor: pointer; }
+        header { background: var(--p); color: #fff; padding: 20px; text-align: center; }
+        .pg { display: none; padding: 20px; }
+        .pg.active { display: block; }
+        .card { background: #fff; padding: 15px; border-radius: 12px; margin-bottom: 15px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+        .btn { display: block; width: 100%; padding: 15px; border-radius: 8px; text-decoration: none; font-weight: bold; text-align: center; border: none; box-sizing: border-box; cursor: pointer; }
+        .btn-r { background: var(--d); color: #fff; margin-bottom: 15px; }
+        .btn-s { background: var(--p); color: #fff; }
+        .nav { position: fixed; bottom: 0; width: 100%; background: #fff; display: flex; justify-content: space-around; padding: 12px 0; border-top: 1px solid #ddd; }
+        .nav a { text-decoration: none; color: #666; font-size: 12px; font-weight: bold; }
+        input, textarea { width: 100%; padding: 12px; margin: 10px 0; border: 1px solid #ccc; border-radius: 8px; font-size: 16px; }
+    </style>
+</head>
+<body>
+    <div class="safety">DANGER? <button class="ex" onclick="window.location.replace('https://google.com')">QUICK EXIT</button></div>
+
+    <div id="h" class="pg active">
+        <header><h2>SAFE DIGITAL FUTURES</h2><p>Sierra Leone Initiative</p></header>
+        <div class="card" style="text-align:center;">
+            <h3>Protecting Our Students</h3>
+            <button onclick="sh('r')" class="btn btn-r">⚠️ REPORT INCIDENT</button>
+            <p>A project by IPAM, FBC, and the Law Department.</p>
+        </div>
+    </div>
+
+    <div id="r" class="pg">
+        <h3>Secure Report</h3>
+        <div class="card">
+            <input type="text" placeholder="Safe contact method">
+            <textarea placeholder="Tell us what happened..." rows="4"></textarea>
+            <button class="btn btn-r" onclick="alert('Sent securely to SRT')">Submit Report</button>
+        </div>
+    </div>
+
+    <div id="t" class="pg">
+        <h3>Safety Tools</h3>
+        <div class="card">
+            <p><strong>Quiz:</strong> Someone threatens to leak a photo unless you pay. What do you do?</p>
+            <button class="btn btn-s" style="margin-bottom:10px;" onclick="alert('Correct! Block and save evidence.')">Block & Report</button>
+            <button class="btn btn-s" style="background:#666;" onclick="alert('Incorrect! Paying never stops them.')">Pay them</button>
+        </div>
+    </div>
+
+    <div id="s" class="pg">
+        <h3>Join Us</h3>
+        <div class="card">
+            <input type="text" placeholder="Name">
+            <input type="text" placeholder="University ID">
+            <button class="btn btn-s">Apply to Volunteer</button>
+        </div>
+    </div>
+
+    <div id="a" class="pg">
+        <h3>About Us</h3>
+        <div class="card">
+            <p><strong>Coordinator:</strong> Abu Bakarr Mansaray</p>
+            <p><strong>Legal:</strong> Abass David Gbla</p>
+            <p><strong>Gender:</strong> Salamatu Denkeh</p>
+        </div>
+    </div>
+
+    <nav class="nav">
+        <a href="#" onclick="sh('h')">Home</a>
+        <a href="#" onclick="sh('r')">Report</a>
+        <a href="#" onclick="sh('t')">Tools</a>
+        <a href="#" onclick="sh('s')">Join</a>
+        <a href="#" onclick="sh('a')">About</a>
+    </nav>
+
+    <script>
+        function sh(id) {
+            document.querySelectorAll('.pg').forEach(p => p.classList.remove('active'));
+            document.getElementById(id).classList.add('active');
+            window.scrollTo(0,0);
+        }
+    </script>
+</body>
+</html>
